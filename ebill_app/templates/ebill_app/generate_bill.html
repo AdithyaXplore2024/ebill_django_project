@@ -1,0 +1,15 @@
+{% extends 'ebill_app/base.html' %}
+{% block content %}
+{% load static %}
+<h2>Generate Bill</h2>
+<form method="post">
+    {% csrf_token %}
+    <select name="customer">
+        {% for c in customers %}
+            <option value="{{ c.id }}">{{ c.name }}</option>
+        {% endfor %}
+    </select><br>
+    <input type="number" name="amount" placeholder="Amount" required step="0.01"><br>
+    <button type="submit">Generate</button>
+</form>
+{% endblock %}

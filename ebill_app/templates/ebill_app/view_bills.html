@@ -1,0 +1,15 @@
+{% extends 'ebill_app/base.html' %}
+{% block content %}
+{% load static %}
+<h2>Bill History</h2>
+<table>
+    <tr><th>Customer</th><th>Amount</th><th>Date</th></tr>
+    {% for bill in bills %}
+    <tr>
+        <td>{{ bill.customer.name }}</td>
+        <td>{{ bill.amount }}</td>
+        <td>{{ bill.date }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
